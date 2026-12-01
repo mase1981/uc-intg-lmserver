@@ -176,6 +176,7 @@ docker run -d --name=uc-intg-lmserver --network host -v </local/path>:/data -e U
 4. Integration will create **TWO entities per player**:
    - **Media Player**: `media_player.[player_name]` - Full playback control
    - **Remote Control**: `remote.[player_name]_control` - Grouping & favorites
+   - **Volume Number** (slider per player) and an optional **Web Interface** view (enable it on the player selection screen) - Remote firmware 2.14.0 or newer
 
 
 ## Using the Integration

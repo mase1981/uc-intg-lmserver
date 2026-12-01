@@ -20,3 +20,4 @@ class LMServerConfig:
     port: int = DEFAULT_PORT
     players: list[dict] = field(default_factory=list)
     favorites: list[dict] = field(default_factory=list)
+    use_webview: bool = False

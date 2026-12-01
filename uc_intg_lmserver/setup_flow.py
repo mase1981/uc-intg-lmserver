@@ -122,6 +122,12 @@ class LMServerSetupFlow(BaseSetupFlow[LMServerConfig]):
                 "field": {"checkbox": {"value": player.get("connected", 0) == 1}},
             })
 
+        settings.append({
+            "id": "use_webview",
+            "label": {"en": "Add web interface view (Remote firmware 2.14.0 or newer)"},
+            "field": {"checkbox": {"value": False}},
+        })
+
         return RequestUserInput(
             {"en": "Select Players", "de": "Spieler auswählen"},
             settings,
@@ -132,7 +138,7 @@ class LMServerSetupFlow(BaseSetupFlow[LMServerConfig]):
     ) -> LMServerConfig | None:
         selected = []
         for key, value in msg.input_values.items():
-            if key.startswith("player_") and value:
+            if key.startswith("player_") and str(value).lower() == "true":
                 try:
                     idx = int(key.replace("player_", ""))
                     if idx < len(self._discovered_players):
@@ -149,6 +155,9 @@ class LMServerSetupFlow(BaseSetupFlow[LMServerConfig]):
             raise ValueError("No players selected")
 
         self._pending_device_config.players = selected
+        self._pending_device_config.use_webview = (
+            str(msg.input_values.get("use_webview", "false")).lower() == "true"
+        )
 
         _LOG.info(
             "Setup complete: %s with %d player(s)",

@@ -7,6 +7,7 @@ LMS remote entity for player control and sync.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -230,6 +231,18 @@ class LMSRemote(RemoteEntity):
             if not command:
                 return StatusCodes.BAD_REQUEST
             return await self._dispatch(command)
+
+        if cmd_id == Commands.SEND_CMD_SEQUENCE:
+            sequence = params.get("sequence", [])
+            commands = sequence.split(",") if isinstance(sequence, str) else list(sequence or [])
+            delay = int(params.get("delay", 0) or 0) / 1000
+            for index, command in enumerate(commands):
+                status = await self._dispatch(str(command).strip())
+                if status != StatusCodes.OK:
+                    return status
+                if delay and index < len(commands) - 1:
+                    await asyncio.sleep(delay)
+            return StatusCodes.OK
 
         return StatusCodes.NOT_IMPLEMENTED
 

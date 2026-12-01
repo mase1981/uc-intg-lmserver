@@ -14,9 +14,11 @@ from ucapi_framework import BaseIntegrationDriver
 from uc_intg_lmserver.config import LMServerConfig
 from uc_intg_lmserver.device import LMServerDevice
 from uc_intg_lmserver.media_player import create_media_players
+from uc_intg_lmserver.number import create_numbers
 from uc_intg_lmserver.remote import create_remotes
 from uc_intg_lmserver.select import create_selects
 from uc_intg_lmserver.sensor import create_sensors
+from uc_intg_lmserver.webview import create_webviews
 
 _LOG = logging.getLogger(__name__)
 
@@ -31,6 +33,8 @@ class LMServerDriver(BaseIntegrationDriver[LMServerDevice, LMServerConfig]):
                 lambda cfg, dev: create_remotes(cfg, dev),
                 lambda cfg, dev: create_selects(cfg, dev),
                 lambda cfg, dev: create_sensors(cfg, dev),
+                lambda cfg, dev: create_numbers(cfg, dev),
+                lambda cfg, dev: create_webviews(cfg, dev),
             ],
             driver_id="lmserver",
             require_connection_before_registry=False,
